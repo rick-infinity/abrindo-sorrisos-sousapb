@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦷 Campanha Abrindo Sorrisos — Sousa/PB</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════ TOKENS ═══════ */
+:root{
+  --bg:#F5F4EF;--surf:#FFF;--surf2:#EEEDE7;--bord:#E0DED6;
+  --text:#1A1917;--text2:#6B6960;--text3:#A09D94;
+  --blue:#1A5E8C;--blue2:#E3EEF7;--blue3:#B5D4F4;
+  --teal:#0F6E56;--teal2:#E0F2EB;--teal3:#9FE1CB;
+  --purp:#3C3489;--purp2:#EDE8F7;--purp3:#CECBF6;
+  --amb:#7A4500;--amb2:#FEF4E3;--amb3:#FAC775;
+  --red:#A32D2D;--red2:#FCEBEB;--red3:#F7C1C1;
+  --navy:#0F2A42;--r:10px;--rlg:14px;
+}
+[data-theme="dark"]{
+  --bg:#0F1117;--surf:#1A1D27;--surf2:#22263A;--bord:#2E3248;
+  --text:#E8E9F0;--text2:#9699B0;--text3:#565970;
+  --blue:#4DA3E0;--blue2:#0E2035;--blue3:#1A3A5C;
+  --teal:#3ECFA0;--teal2:#0A2018;--teal3:#0F3A28;
+  --purp:#8B7FE8;--purp2:#150F2E;--purp3:#231A4A;
+  --amb:#F0A848;--amb2:#1E1200;--amb3:#3A2400;
+  --red:#E26060;--red2:#1E0808;--red3:#3A1010;
+  --navy:#070B14;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;transition:background .2s,color .2s}
+
+/* ═══════ TOPBAR ═══════ */
+.topbar{background:var(--navy);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;flex-wrap:wrap;gap:8px}
+.tb-left .tb-title{font-size:15px;font-weight:700;color:#fff;line-height:1.2}
+.tb-left .tb-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
+.tb-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.8);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn-edit{background:rgba(255,255,255,.08);font-weight:600}
+.btn-edit.on{background:#c0392b;border-color:#c0392b;color:#fff}
+.btn-save{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;display:none}
+.btn-save:hover{opacity:.88}
+.saved-pill{font-size:11px;color:#9FE1CB;opacity:0;transition:opacity .35s;pointer-events:none}
+.saved-pill.show{opacity:1}
+
+/* ═══════ MASTER BAR ═══════ */
+.master-bar{display:none;background:linear-gradient(90deg,#0d5c2e,#0F6E56);padding:7px 20px;font-size:11px;color:#fff;font-weight:600;align-items:center;justify-content:center;gap:10px;position:sticky;z-index:299}
+.master-bar.show{display:flex}
+.master-bar .mb-hint{font-weight:400;opacity:.75}
+.master-bar .mb-exit{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:3px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ═══════ NAV ═══════ */
+.nav{background:var(--surf);border-bottom:1px solid var(--bord);padding:0 20px;display:flex;overflow-x:auto;position:sticky;z-index:290;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nt{padding:12px 16px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .12s;flex-shrink:0}
+.nt:hover{color:var(--text)}
+.nt.on{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+
+/* ═══════ PAGES ═══════ */
+.page{display:none}
+.page.on{display:block;animation:fi .18s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* ═══════ TICKET BAR ═══════ */
+.tbar{background:var(--amb2);border:1px solid var(--amb3);border-radius:var(--rlg);padding:14px 20px;margin-bottom:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tbar-lbl{font-size:13px;font-weight:600;color:var(--amb)}
+.tbar-hint{font-size:11px;color:var(--amb);opacity:.7;margin-top:1px}
+.ti{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ti span{font-weight:700;color:var(--amb);font-size:13px;white-space:nowrap}
+.ti input{padding:7px 10px;font-size:15px;font-weight:700;border-radius:8px;border:1.5px solid var(--amb3);background:#fff;color:var(--amb);text-align:center;font-family:'DM Mono',monospace;width:108px;-webkit-appearance:textfield}
+.ti.du input{width:76px}
+.ti input:focus{outline:none;border-color:var(--amb)}
+.rcalc{padding:8px 14px;border-radius:8px;border:none;background:var(--amb);color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ═══════ LABELS ═══════ */
+.stitle{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 12px}
+
+/* ═══════ GRIDS ═══════ */
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+
+/* ═══════ STAT CARDS ═══════ */
+.sc{background:var(--surf);border:1px solid var(--bord);border-radius:var(--rlg);padding:14px 16px}
+.sc .lbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sc .val{font-size:24px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
+.sc .sub{font-size:11px;color:var(--text3);margin-top:4px}
+.sc.teal{border-color:var(--teal3);background:var(--teal2)}.sc.teal .val{color:var(--teal)}
+.sc.blue{border-color:var(--blue3);background:var(--blue2)}.sc.blue .val{color:var(--blue)}
+.sc.purp{border-color:var(--purp3);background:var(--purp2)}.sc.purp .val{color:var(--purp)}
+.sc.amb{border-color:var(--amb3);background:var(--amb2)}.sc.amb .val{color:var(--amb)}
+
+/* ═══════ SECTION CARD ═══════ */
+.scard{background:var(--surf);border:1px solid var(--bord);border-radius:var(--rlg);padding:18px 22px;margin-bottom:14px;overflow-x:auto}
+.scard h3{font-size:14px;font-weight:700;margin-bottom:10px}
+
+/* ═══════ TABLE ═══════ */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;text-align:left;border-bottom:2px solid var(--bord)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--bord);font-size:12px;vertical-align:middle}
+.tbl .tot td{font-weight:700;background:var(--surf2);border-bottom:none}
+
+/* ═══════ CENÁRIOS ═══════ */
+.cen{border-radius:var(--rlg);padding:18px 20px;margin-bottom:12px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.cen.base{background:var(--blue2);border:1px solid var(--blue3)}
+.cen.super{background:var(--purp2);border:1px solid var(--purp3)}
+.cen.mega{background:var(--teal2);border:1px solid var(--teal3)}
+.cen .emo{font-size:22px;margin-bottom:4px}
+.cen .ct{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.cen.base .ct{color:var(--blue)}.cen.super .ct{color:var(--purp)}.cen.mega .ct{color:var(--teal)}
+.cen .cs{font-size:12px;margin-top:2px}
+.cen.base .cs{color:#185FA5}.cen.super .cs{color:#534AB7}.cen.mega .cs{color:var(--teal)}
+.cen .prm{font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;margin-top:8px;display:inline-block}
+.cen.super .prm{background:var(--purp3);color:var(--purp)}.cen.mega .prm{background:var(--teal3);color:var(--teal)}
+.ckpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:260px}
+.ck{background:rgba(255,255,255,.65);border-radius:8px;padding:10px 12px}
+.ck .kl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.cen.base .ck .kl{color:#185FA5}.cen.super .ck .kl{color:#534AB7}.cen.mega .ck .kl{color:var(--teal)}
+.ck .kv{font-size:19px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
+.cen.base .ck .kv{color:var(--blue)}.cen.super .ck .kv{color:var(--purp)}.cen.mega .ck .kv{color:var(--teal)}
+.ck .kh{font-size:9px;margin-top:2px;opacity:.7}
+.cen.base .ck .kh{color:#185FA5}.cen.super .ck .kh{color:#534AB7}.cen.mega .ck .kh{color:var(--teal)}
+
+/* ═══════ FONTE GRID ═══════ */
+.fg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:22px}
+.fc{background:var(--surf);border:1px solid var(--bord);border-radius:var(--rlg);overflow:hidden}
+.fc-hd{padding:11px 14px;border-bottom:1px solid var(--bord);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fc-nm{font-size:13px;font-weight:700}
+.badge{font-size:10px;padding:2px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+.ba{background:var(--amb2);color:var(--amb)}.bt{background:var(--teal2);color:var(--teal)}
+.bp{background:var(--purp2);color:var(--purp)}.bb{background:var(--blue2);color:var(--blue)}
+.fc-bd{padding:13px 15px}
+
+/* ═══════ RITMO ═══════ */
+.rd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.rd{border-radius:9px;padding:10px 8px;text-align:center}
+.rd .rl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.rd .rv{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
+.rd .rh{font-size:9px;margin-top:3px;opacity:.65}
+.rd.ld{background:#FEF4E3;border:1px solid #FAC775}.rd.ld .rl,.rd.ld .rh,.rd.ld .rv{color:#7A4500}
+.rd.ag{background:#E3EEF7;border:1px solid #B5D4F4}.rd.ag .rl,.rd.ag .rh,.rd.ag .rv{color:#1A5E8C}
+.rd.cp{background:#EDE8F7;border:1px solid #CECBF6}.rd.cp .rl,.rd.cp .rh,.rd.cp .rv{color:#3C3489}
+.rd.fc{background:#E0F2EB;border:1px solid #9FE1CB}.rd.fc .rl,.rd.fc .rh,.rd.fc .rv{color:#0F6E56}
+
+/* ═══════ FUNIL ═══════ */
+.funil{display:flex;gap:5px;margin-top:10px}
+.fstep{flex:1;background:var(--surf2);border-radius:8px;padding:7px 6px;text-align:center}
+.fstep .fl{font-size:9px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.fstep .fv{font-size:14px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text);margin-top:2px}
+
+/* ═══════ OPORTUNIDADE ═══════ */
+.oport-bar{background:var(--navy);border-radius:var(--rlg);padding:14px 20px;margin-bottom:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ob-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.ob-sub{font-size:11px;color:rgba(255,255,255,.5)}
+.ob-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;flex:1;min-width:260px}
+.oc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 14px}
+.oc .ol{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5);margin-bottom:4px}
+.oc .ov{font-size:17px;font-weight:700;font-family:'DM Mono',monospace;color:var(--teal3);line-height:1}
+.oc .oh{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px}
+.oport-bar.super .oc .ov{color:var(--purp3)}
+.oport-bar.mega .oc .ov{color:#9FE1CB}
+
+/* ═══════ EQUIPE ═══════ */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.tc{background:var(--surf);border:1px solid var(--bord);border-radius:var(--rlg);padding:15px}
+.tc-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.tc-av{width:40px;height:40px;border-radius:50%;background:var(--teal2);border:2px solid var(--teal3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--teal);flex-shrink:0;font-family:'DM Mono',monospace}
+.tc-nm{font-size:13px;font-weight:700;line-height:1.2}
+.tc-fn{font-size:11px;color:var(--text3);margin-top:2px}
+.tc-rs{font-size:12px;color:var(--text2);line-height:1.6}
+.tc-mt{font-size:10px;font-weight:600;color:var(--teal);margin-top:8px;background:var(--teal2);padding:4px 8px;border-radius:6px;display:inline-block}
+.tc-fo{font-size:10px;color:var(--text3);margin-top:4px}
+.tc-destaque{border-color:var(--teal3);background:linear-gradient(135deg,var(--teal2),var(--surf))}
+.tc-destaque .tc-av{background:var(--teal);border-color:var(--teal);color:#fff}
+.tc-gerent{border-color:var(--blue3);background:linear-gradient(135deg,var(--blue2),var(--surf))}
+.tc-gerent .tc-av{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ═══════ BANNER EQUIPE ═══════ */
+.eq-aviso{background:var(--navy);border-radius:var(--rlg);padding:13px 18px;margin-bottom:18px;display:flex;align-items:flex-start;gap:12px}
+.eq-aviso .ea-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.eq-aviso .ea-text{font-size:12px;color:rgba(255,255,255,.82);line-height:1.6}
+.eq-aviso .ea-text strong{color:#9FE1CB}
+
+/* ═══════ ESTRATÉGIA ═══════ */
+.sg-st{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:18px}
+.st-card{background:var(--surf);border:1px solid var(--bord);border-radius:var(--rlg);padding:17px 19px}
+.st-card h3{font-size:13px;font-weight:700;margin-bottom:10px}
+.st-list{list-style:none}
+.st-list li{font-size:12px;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--bord);display:flex;gap:7px;line-height:1.5}
+.st-list li:last-child{border-bottom:none}
+.st-list li::before{content:"→";color:var(--teal);font-weight:700;flex-shrink:0}
+
+/* ═══════ INEGOCIÁVEIS ═══════ */
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.ii{background:rgba(255,255,255,.07);border-radius:10px;padding:13px;border:1px solid rgba(255,255,255,.1)}
+.ii .in{font-size:24px;font-weight:700;font-family:'DM Mono',monospace;color:var(--teal3);line-height:1}
+.ii .it{font-size:13px;color:rgba(255,255,255,.78);margin-top:4px;font-weight:500}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:15px;text-align:center}
+.pi .pic{font-size:24px;margin-bottom:8px}
+.pi .pit{font-size:13px;color:rgba(255,255,255,.8);font-weight:600}
+.banner{border-radius:var(--rlg);padding:22px 24px;margin-bottom:18px}
+.dark-b{background:var(--navy);border:none}
+.decl-view{font-size:14px;line-height:1.8;font-style:italic;color:rgba(255,255,255,.85);border-left:3px solid var(--teal3);padding-left:16px;margin-bottom:20px}
+
+/* ═══════ MISC ═══════ */
+.fdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+.fb{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.fb-me{background:#FEF4E3;color:#7A4500}.fb-pv{background:#E0F2EB;color:#0F6E56}
+.fb-ci{background:#E3EEF7;color:#1A5E8C}.fb-in{background:#EDE8F7;color:#3C3489}
+
+/* ═══════ MODAL ═══════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surf);border-radius:16px;padding:28px 28px 24px;width:100%;max-width:340px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+.modal h2{font-size:16px;font-weight:700;margin-bottom:6px}
+.modal p{font-size:12px;color:var(--text3);margin-bottom:18px;line-height:1.5}
+.modal input{width:100%;padding:12px 14px;border-radius:9px;border:1.5px solid var(--bord);background:var(--bg);color:var(--text);font-size:22px;font-family:'DM Mono',monospace;text-align:center;letter-spacing:.3em;margin-bottom:12px;transition:border .12s}
+.modal input:focus{outline:none;border-color:var(--teal)}
+.modal-btns{display:flex;gap:8px}
+.modal-btn{flex:1;padding:10px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.modal-ok{background:var(--teal);color:#fff}.modal-ok:hover{opacity:.87}
+.modal-cancel{background:var(--surf2);color:var(--text2);border:1px solid var(--bord)}
+.modal-err{font-size:11px;color:var(--red);text-align:center;margin-top:8px;min-height:14px}
+
+/* ═══════ EDIÇÃO MASTER ═══════ */
+.e-field{display:none;width:100%;padding:6px 9px;border-radius:7px;border:1.5px solid var(--teal3);background:var(--surf);color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;resize:vertical;line-height:1.5;transition:border .12s}
+.e-field:focus{outline:none;border-color:var(--teal)}
+textarea.e-field{min-height:60px}
+input.e-field{min-height:32px;resize:none}
+.e-dark{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.3)}
+.e-dark:focus{border-color:var(--teal3)}
+/* show when master active */
+body.master .e-field{display:block}
+body.master .v-hide{display:none!important}
+
+/* edit hint label */
+.edit-lbl{display:none;font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+body.master .edit-lbl{display:block}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:960px){
+  .tg{grid-template-columns:repeat(2,1fr)}
+  .sg4{grid-template-columns:repeat(2,1fr)}
+  .fg{grid-template-columns:1fr}
+  .cen{flex-direction:column}
+  .ckpis{min-width:unset;width:100%;grid-template-columns:repeat(3,1fr)}
+  .sg-st{grid-template-columns:1fr}
+  .ob-cards{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+  .topbar{padding:10px 14px}
+  .tb-left .tb-title{font-size:12px}
+  .tb-left .tb-sub{font-size:10px}
+  .btn{padding:6px 10px;font-size:11px}
+  .nav{padding:0 8px}
+  .nt{padding:10px 10px;font-size:11px}
+  .wrap{padding:14px 12px}
+  .stitle{font-size:9px;margin:16px 0 10px}
+  .sg4{grid-template-columns:repeat(2,1fr);gap:8px}
+  .sg3{grid-template-columns:repeat(1,1fr);gap:8px}
+  .sg2{grid-template-columns:1fr;gap:8px}
+  .tg{grid-template-columns:1fr}
+  .ig{grid-template-columns:repeat(2,1fr)}
+  .pg{grid-template-columns:repeat(2,1fr)}
+  .rd-grid{grid-template-columns:repeat(2,1fr)}
+  .funil{flex-wrap:wrap}
+  .fstep{min-width:calc(50% - 4px)}
+  .cen .ckpis{grid-template-columns:repeat(2,1fr)}
+  .tbar{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .tbar .ti{width:100%;justify-content:space-between}
+  .tbar .ti input{flex:1;width:auto;min-width:0}
+  .rcalc{width:100%;padding:11px;font-size:13px}
+  .oport-bar{flex-direction:column;padding:14px;gap:10px}
+  .ob-cards{grid-template-columns:1fr;width:100%}
+  .sc .val{font-size:20px}
+  .scard{padding:14px 14px}
+  .banner{padding:16px 16px}
+  .decl-view{font-size:12px}
+  .tc{padding:12px}
+  .tc-av{width:36px;height:36px;font-size:11px}
+  .tc-nm{font-size:12px}
+  .tc-fn{font-size:10px}
+  .tc-rs{font-size:11px}
+  .modal{padding:22px 20px 20px}
+}
+@media(max-width:400px){
+  .tb-actions{gap:4px}
+  .btn{padding:5px 8px;font-size:10px}
+  .ig{grid-template-columns:1fr}
+  .sg4{grid-template-columns:1fr}
+  .ckpis{grid-template-columns:1fr}
+  .rd-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     MODAL SENHA MESTRE
+     ══════════════════════════════ -->
+<div class="modal-overlay" id="modalSenha">
+  <div class="modal">
+    <h2>🔐 Modo Edição</h2>
+    <p>Digite a senha mestre para liberar todos os campos editáveis do dashboard.</p>
+    <input type="password" id="pinInput" maxlength="8" placeholder="••••"
+           onkeydown="if(event.key==='Enter')confirmarPin()">
+    <div class="modal-btns">
+      <button class="modal-btn modal-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="modal-btn modal-ok" onclick="confirmarPin()">Entrar</button>
+    </div>
+    <div class="modal-err" id="pinErr"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     TOPBAR
+     ══════════════════════════════ -->
+<div class="topbar" id="topbar">
+  <div class="tb-left">
+    <div class="tb-title">🦷 Campanha Abrindo Sorrisos — Sousa/PB</div>
+    <div class="tb-sub">Dashboard Abril/2026 · Ticket R$7.000 · 22,5 dias úteis</div>
+  </div>
+  <div class="tb-actions">
+    <span class="saved-pill" id="savedPill">✓ Salvo!</span>
+    <button class="btn" onclick="exportarJSON()" title="Exportar JSON">📥 Exportar</button>
+    <button class="btn btn-save" id="btnSalvar" onclick="salvarTudo()">💾 Salvar</button>
+    <button class="btn btn-edit" id="btnEdit" onclick="toggleEdit()">🔐 Editar</button>
+    <button class="btn" id="btnTheme" onclick="toggleTheme()">🌙</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     MASTER BAR
+     ══════════════════════════════ -->
+<div class="master-bar" id="masterBar">
+  ✏️ Modo Edição Ativo
+  <span class="mb-hint">— Edite os campos abaixo e clique em 💾 Salvar</span>
+  <button class="mb-exit" onclick="desativarMaster()">✕ Sair</button>
+</div>
+
+<!-- ══════════════════════════════
+     NAV
+     ══════════════════════════════ -->
+<div class="nav" id="nav">
+  <div class="nt on" onclick="showP('metas',this)">🎯 Metas Abril</div>
+  <div class="nt" onclick="showP('captacao',this)">📋 Captação</div>
+  <div class="nt" onclick="showP('equipe',this)">👥 Equipe</div>
+  <div class="nt" onclick="showP('estrategia',this)">📣 Estratégia</div>
+  <div class="nt" onclick="showP('ineg',this)">⚡ Inegociáveis</div>
+</div>
+
+<!-- ══════════════════════════════
+     ABA: METAS
+     ══════════════════════════════ -->
+<div class="page on" id="page-metas"><div class="wrap">
+
+  <div class="tbar">
+    <div>
+      <div class="tbar-lbl">💰 Ticket Médio por Fechamento</div>
+      <div class="tbar-hint" id="tbarHint">🔐 Ative o modo edição para alterar os valores</div>
+    </div>
+    <div class="ti"><span>R$</span><input type="number" id="ticketMedio" value="7000" min="1000" oninput="recalc()" readonly style="cursor:not-allowed;opacity:.7"></div>
+    <button class="rcalc" id="btnRecalc" onclick="recalc()" disabled style="opacity:.45;cursor:not-allowed">↺ Recalcular</button>
+    <div class="ti du"><span>📅 Dias úteis</span><input type="number" id="diasUteis" value="22.5" min="1" max="31" step="0.5" oninput="recalc()" readonly style="cursor:not-allowed;opacity:.7"></div>
+  </div>
+
+  <div class="stitle">Os 3 Cenários de Meta — Abril 2026</div>
+
+  <!-- BASE -->
+  <div class="cen base">
+    <div>
+      <div class="emo">🎯</div>
+      <div class="ct">Meta Base</div>
+      <div class="cs">O mínimo obrigatório. Sem isso, nada mais importa.</div>
+    </div>
+    <div class="ckpis">
+      <div class="ck"><div class="kl">Receita</div><div class="kv" id="b-rec">R$300k</div></div>
+      <div class="ck"><div class="kl">Fechamentos</div><div class="kv" id="b-fech">43</div></div>
+      <div class="ck"><div class="kl">Por dia útil</div><div class="kv" id="b-dia">~1,9/dia</div><div class="kh">ritmo</div></div>
+      <div class="ck"><div class="kl">Comparec./mês</div><div class="kv" id="b-comp">143</div></div>
+      <div class="ck"><div class="kl">Agend./mês</div><div class="kv" id="b-agend">357</div></div>
+      <div class="ck"><div class="kl">Leads/mês</div><div class="kv" id="b-leads">893</div></div>
+    </div>
+  </div>
+  <div class="oport-bar">
+    <div><div class="ob-title">📋 Funil de Oportunidades — Meta Base</div><div class="ob-sub">30% do orçado vira receita · ~R$10.000/comparecimento</div></div>
+    <div class="ob-cards">
+      <div class="oc"><div class="ol">Oportunidade/mês</div><div class="ov" id="b-op-tot">R$1.000.000</div><div class="oh">para gerar R$300k</div></div>
+      <div class="oc"><div class="ol">Oportunidade/dia</div><div class="ov" id="b-op-dia">R$44.444</div><div class="oh">em orçamentos/dia</div></div>
+      <div class="oc"><div class="ol">Por comparecimento</div><div class="ov">~R$10.000</div><div class="oh">cada paciente vale isso</div></div>
+    </div>
+  </div>
+  <div class="fg" id="f-base"></div>
+
+  <!-- SUPER -->
+  <div class="cen super">
+    <div>
+      <div class="emo">🚀</div>
+      <div class="ct">Super Meta</div>
+      <div class="cs">+15% acima da base. Todo o time ganha mais.</div>
+      <div class="prm">🏆 Comissão + R$200 · pago até 20/mai</div>
+    </div>
+    <div class="ckpis">
+      <div class="ck"><div class="kl">Receita</div><div class="kv" id="s-rec">R$345k</div></div>
+      <div class="ck"><div class="kl">Fechamentos</div><div class="kv" id="s-fech">49</div></div>
+      <div class="ck"><div class="kl">Por dia útil</div><div class="kv" id="s-dia">~2,2/dia</div><div class="kh">ritmo</div></div>
+      <div class="ck"><div class="kl">Comparec./mês</div><div class="kv" id="s-comp">164</div></div>
+      <div class="ck"><div class="kl">Agend./mês</div><div class="kv" id="s-agend">410</div></div>
+      <div class="ck"><div class="kl">Leads/mês</div><div class="kv" id="s-leads">1025</div></div>
+    </div>
+  </div>
+  <div class="oport-bar super">
+    <div><div class="ob-title">📋 Funil de Oportunidades — Super Meta</div><div class="ob-sub">30% do orçado vira receita</div></div>
+    <div class="ob-cards">
+      <div class="oc"><div class="ol">Oportunidade/mês</div><div class="ov" id="s-op-tot">R$1.150.000</div><div class="oh">para gerar R$345k</div></div>
+      <div class="oc"><div class="ol">Oportunidade/dia</div><div class="ov" id="s-op-dia">R$51.111</div><div class="oh">em orçamentos/dia</div></div>
+      <div class="oc"><div class="ol">Por comparecimento</div><div class="ov">~R$10.000</div><div class="oh">cada paciente vale isso</div></div>
+    </div>
+  </div>
+  <div class="fg" id="f-super"></div>
+
+  <!-- MEGA -->
+  <div class="cen mega">
+    <div>
+      <div class="emo">🔥</div>
+      <div class="ct">Mega Meta</div>
+      <div class="cs">+30% acima da base. Modo turbo — o time no limite.</div>
+      <div class="prm">🔥 Comissão + R$500 · pago até 20/mai</div>
+    </div>
+    <div class="ckpis">
+      <div class="ck"><div class="kl">Receita</div><div class="kv" id="m-rec">R$390k</div></div>
+      <div class="ck"><div class="kl">Fechamentos</div><div class="kv" id="m-fech">56</div></div>
+      <div class="ck"><div class="kl">Por dia útil</div><div class="kv" id="m-dia">~2,5/dia</div><div class="kh">ritmo</div></div>
+      <div class="ck"><div class="kl">Comparec./mês</div><div class="kv" id="m-comp">186</div></div>
+      <div class="ck"><div class="kl">Agend./mês</div><div class="kv" id="m-agend">466</div></div>
+      <div class="ck"><div class="kl">Leads/mês</div><div class="kv" id="m-leads">1165</div></div>
+    </div>
+  </div>
+  <div class="oport-bar mega">
+    <div><div class="ob-title">📋 Funil de Oportunidades — Mega Meta</div><div class="ob-sub">30% do orçado vira receita</div></div>
+    <div class="ob-cards">
+      <div class="oc"><div class="ol">Oportunidade/mês</div><div class="ov" id="m-op-tot">R$1.300.000</div><div class="oh">para gerar R$390k</div></div>
+      <div class="oc"><div class="ol">Oportunidade/dia</div><div class="ov" id="m-op-dia">R$57.778</div><div class="oh">em orçamentos/dia</div></div>
+      <div class="oc"><div class="ol">Por comparecimento</div><div class="ov">~R$10.000</div><div class="oh">cada paciente vale isso</div></div>
+    </div>
+  </div>
+  <div class="fg" id="f-mega"></div>
+
+</div></div>
+
+<!-- ══════════════════════════════
+     ABA: CAPTAÇÃO
+     ══════════════════════════════ -->
+<div class="page" id="page-captacao"><div class="wrap">
+  <div class="stitle">Distribuição por Fonte — Os 3 Cenários</div>
+  <div class="scard">
+    <table class="tbl">
+      <thead><tr><th>Fonte</th><th>%</th><th>🎯 Base</th><th>🚀 Super</th><th>🔥 Mega</th><th>Responsáveis</th></tr></thead>
+      <tbody id="captTb"></tbody>
+    </table>
+  </div>
+  <div class="stitle">Ritmo diário por fonte — Meta Base</div>
+  <div id="funisC"></div>
+</div></div>
+
+<!-- ══════════════════════════════
+     ABA: EQUIPE
+     ══════════════════════════════ -->
+<div class="page" id="page-equipe"><div class="wrap">
+  <div class="stitle">Time Araruna Odontologia — Sousa/PB · Abril 2026</div>
+  <div class="eq-aviso">
+    <div class="ea-icon">🤝</div>
+    <div class="ea-text">
+      <strong>Trabalho em equipe é inegociável.</strong> Cada um tem sua função principal — mas se um colega não conseguir executar, o time não espera: <strong>quem puder, faz</strong>. A meta é de todos, o resultado é de todos.
+    </div>
+  </div>
+  <div class="tg" id="teamG"></div>
+</div></div>
+
+<!-- ══════════════════════════════
+     ABA: ESTRATÉGIA
+     ══════════════════════════════ -->
+<div class="page" id="page-estrategia"><div class="wrap">
+  <div class="stitle">Estratégia da Campanha — Sousa/PB · Abril 2026</div>
+  <div class="sg-st" id="estratGrid"></div>
+</div></div>
+
+<!-- ══════════════════════════════
+     ABA: INEGOCIÁVEIS
+     ══════════════════════════════ -->
+<div class="page" id="page-ineg"><div class="wrap">
+  <div class="stitle">Os Inegociáveis — Campanha Abrindo Sorrisos · Sousa/PB</div>
+  <div class="banner dark-b">
+    <div class="decl-view v-hide-if-master" id="declView">"Vou chegar lá. Vou bater a meta. Vou conquistar os objetivos. Vou ganhar mais bonificação. Se você quiser ir comigo, te levo. Se não quiser, vou da mesma forma."</div>
+    <div class="edit-lbl" style="color:rgba(255,255,255,.6);margin-bottom:4px">✏️ Declaração</div>
+    <textarea class="e-field e-dark" id="declEdit" rows="4" style="margin-bottom:18px">"Vou chegar lá. Vou bater a meta. Vou conquistar os objetivos. Vou ganhar mais bonificação. Se você quiser ir comigo, te levo. Se não quiser, vou da mesma forma."</textarea>
+    <div class="ig" id="inegGrid"></div>
+    <div class="pg" style="margin-top:16px" id="pilaresGrid"></div>
+  </div>
+  <div class="stitle">Prêmios da Campanha</div>
+  <div class="sg4">
+    <div class="sc blue"><div class="lbl">🎯 Meta Base</div><div class="val" style="font-size:20px">R$300k</div><div class="sub">Comissão normal</div></div>
+    <div class="sc purp"><div class="lbl">🚀 Super Meta</div><div class="val" style="font-size:20px">R$345k</div><div class="sub">Comissão + R$200</div></div>
+    <div class="sc teal"><div class="lbl">🔥 Mega Meta</div><div class="val" style="font-size:20px">R$390k</div><div class="sub">Comissão + R$500</div></div>
+    <div class="sc amb"><div class="lbl">📅 Pagamento até</div><div class="val">20/mai</div><div class="sub">20 de maio de 2026</div></div>
+  </div>
+</div></div>
+
+<!-- ══════════════════════════════
+     SCRIPT
+     ══════════════════════════════ -->
+<script>
+/* ─── CONSTANTES ─── */
+const PIN = '2492';
+const SK  = 'araruna_sousa_abr26_v2';
+
+/* ─── DADOS DEFAULT ─── */
+const FONTES_DEF = [
+  {key:'me',nome:'ME – Marketing Externo',badge:'ba',pct:.21,cor:'#EF9F27',
+   resp:'Iandra (atende e liga para os leads) · Agência de Tráfego',
+   est:'Leads do tráfego pago. Iandra liga e agenda. Meta: 21% dos fechamentos do mês.'},
+  {key:'pv',nome:'PV – Pós-venda',badge:'bt',pct:.32,cor:'#5DCAA5',
+   resp:'Jéssica (busca ativa) · Letícia (apoio)',
+   est:'Busca ativa: pacientes de 6 meses, 1 ano e orçamentos parados. Follow-up diário nos que não compareceram.'},
+  {key:'ci',nome:'CI – Campanha Interna',badge:'bb',pct:.15,cor:'#85B7EB',
+   resp:'Expedito · Michelly · Iandra (ligações) · Cristiane · Suellen',
+   est:'Pacientes já na clínica. Expedito e Michelly abordam presencialmente. Iandra faz ligações de CI.'},
+  {key:'in',nome:'IN – Indicações',badge:'bp',pct:.32,cor:'#AFA9EC',
+   resp:'Dra. Ana Theresa · Alexandre · Jéssica · Cristiane · Suellen · Expedito',
+   est:'Prioridade máxima. Dra. Ana e Alexandre condicionam descontos a indicações. Jéssica coleta ativamente no pós-atendimento.'},
+];
+
+const EQ_DEF = [
+  {ini:'AT',nome:'Dra. Ana Theresa',func:'Sócia · Gestora · Avaliadora',
+   resp:'Lidera a clínica e conduz avaliações com foco em tratamentos de alto valor. Condiciona descontos e benefícios à indicação de novos pacientes durante cada consulta.',
+   meta:'Avaliação → orçamento acima de R$7.000 + indicações ativas',fonte:'IN · CI',tipo:'dest'},
+  {ini:'AJ',nome:'Alexandre Tiago',func:'Gerente Clínico · Avaliador',
+   resp:'Gestão do dia a dia e realiza avaliações sempre que a demanda exige. Nas avaliações coleta indicações e apresenta a campanha interna aos pacientes.',
+   meta:'Gestão operacional + avaliações com geração ativa de indicações',fonte:'IN · CI',tipo:'ger'},
+  {ini:'JA',nome:'Jéssica Neves',func:'CRC Comercial',
+   resp:'Busca ativa de pacientes para avaliação. Reativação e pós-venda: 6 meses, 1 ano, orçamentos parados. Coleta indicações no pós-atendimento. Trabalha em conjunto com as CRCs de Lead para bater a meta de agendamentos.',
+   meta:'Reativação + indicações + meta diária de agendamentos',fonte:'PV · IN'},
+  {ini:'IF',nome:'Iandra Fernandes',func:'CRC de Lead 1',
+   resp:'Atende e liga para todos os leads de Marketing Externo (tráfego pago). Faz ligações de Campanha Interna e trabalha indicações quando necessário.',
+   meta:'Converter leads de tráfego pago e CI em agendamentos',fonte:'ME · CI · IN'},
+  {ini:'LK',nome:'Letícia Kelry',func:'CRC de Lead 2',
+   resp:'Atende leads das campanhas e apoia reativação/pós-venda quando a demanda permite. Em equipe com Iandra e Jéssica para garantir a meta diária.',
+   meta:'Atendimento de leads + apoio à meta diária de agendamentos',fonte:'ME · PV'},
+  {ini:'EX',nome:'Expedito Peixoto',func:'Concierge',
+   resp:'Encantamento e acolhimento presencial — o primeiro contato do paciente com a clínica. Captação ativa presencialmente. Apoia reativação internamente. As ligações dos leads gerados por ele são feitas pelas CRCs.',
+   meta:'Encantar cada pessoa que entrar + captação ativa presencial',fonte:'CI'},
+  {ini:'MC',nome:'Michelly Maciel',func:'Recepcionista',
+   resp:'Gestão da recepção e agenda. Capta pacientes para a campanha interna presencialmente. Apoia reativação/pós-venda quando possível.',
+   meta:'Agenda organizada + captação ativa para campanha interna',fonte:'CI'},
+  {ini:'SU',nome:'Suellen Barbosa',func:'TSB · Conteúdo Digital',
+   resp:'Produção de vídeos orgânicos diários para redes sociais. Solicita indicações de pacientes durante o atendimento e apresenta a campanha interna.',
+   meta:'Vídeos orgânicos diários + indicações ativas nos atendimentos',fonte:'CI · IN · Orgânico'},
+  {ini:'CR',nome:'Cristiane Vieira',func:'TSB',
+   resp:'Coleta indicações ativamente durante os atendimentos. Participa da campanha interna com abordagem a pacientes. Em equipe com Suellen no fortalecimento de CI e IN.',
+   meta:'Indicações ativas em cada atendimento + campanha interna',fonte:'CI · IN'},
+];
+
+const INEG_DEF = [
+  'Bater a meta','Comprometimento total','Qualidade em tudo',
+  'Foco nas pessoas','Energia + Entusiasmo','O sorriso é o produto'
+];
+
+const PILARES_DEF = [
+  {ico:'🎯',txt:'Propósito'},{ico:'✨',txt:'Realizar Sonhos'},
+  {ico:'🏆',txt:'Entregar o Melhor'},{ico:'🤗',txt:'Acolher'}
+];
+
+const ESTRAT_DEF = [
+  {titulo:'🎯 Foco Principal de Abril',itens:[
+    'Fechar tratamentos completos e de alto valor — ticket mínimo R$7.000',
+    'Qualificar pacientes antes da avaliação para aumentar conversão',
+    'Trabalhar as 4 fontes em paralelo desde o dia 1',
+    'Monitorar o funil diariamente e agir rápido quando cair',
+  ]},
+  {titulo:'📣 Marketing Externo — Tráfego Pago',itens:[
+    'Meta: leads suficientes para 21% dos fechamentos do mês',
+    'Iandra atende e liga para todos os leads que chegarem',
+    'Criativos focados em tratamentos de alto valor (implante, lente, aparelho)',
+    'Acompanhar CPL e qualidade dos leads semanalmente',
+  ]},
+  {titulo:'🏆 Indicações — Prioridade Máxima',itens:[
+    'Indicações = 32% dos fechamentos — fonte mais poderosa',
+    'Dra. Ana Theresa e Alexandre: condicionar desconto à indicação de 3 pessoas',
+    'Jéssica lidera a coleta de indicações no pós-atendimento',
+    'Meta: mínimo 3 indicações novas por semana',
+  ]},
+  {titulo:'♻️ Pós-venda — Reativar a Base',itens:[
+    'Pós-venda = 32% dos fechamentos — nunca negligenciar',
+    'Jéssica: busca ativa em pacientes de 6 meses, 1 ano e orçamentos parados',
+    'Letícia apoia a reativação quando a demanda de leads permitir',
+    'Follow-up diário nos agendados que não compareceram',
+  ]},
+  {titulo:'🏥 Campanha Interna — Pacientes na Cadeira',itens:[
+    '15% dos fechamentos vêm da campanha interna — cada atendimento é oportunidade',
+    'Expedito: abordar e encantar pacientes presencialmente',
+    'Michelly: captar pacientes que aguardam atendimento',
+    'Suellen e Cristiane: apresentar a campanha e pedir indicações',
+  ]},
+  {titulo:'🎬 Conteúdo — Orgânico e Presença Digital',itens:[
+    'Suellen: vídeos orgânicos diários — consistência é tudo',
+    'Mostrar resultados reais, bastidores da clínica e depoimentos',
+    'Apresentar a equipe — humanizar a marca e gerar confiança',
+    'Incentivar pacientes a marcar amigos nos posts de indicação',
+  ]},
+];
+
+/* ─── ESTADO ─── */
+let masterAtivo = false;
+let fontesData  = deep(FONTES_DEF);
+let eqData      = deep(EQ_DEF);
+let inegData    = [...INEG_DEF];
+let pilaresData = deep(PILARES_DEF);
+let estratData  = deep(ESTRAT_DEF);
+
+function deep(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ─── STICKY NAV ─── */
+function ajustarSticky(){
+  const tb = document.getElementById('topbar').offsetHeight;
+  const mb = document.getElementById('masterBar');
+  const mh = mb.classList.contains('show') ? mb.offsetHeight : 0;
+  const nav = document.getElementById('nav');
+  nav.style.top = (tb + mh) + 'px';
+}
+window.addEventListener('resize', ajustarSticky);
+
+/* ─── MODAL ─── */
+function toggleEdit(){
+  if(masterAtivo){ desativarMaster(); return; }
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinErr').textContent = '';
+  document.getElementById('modalSenha').classList.add('show');
+  setTimeout(()=>document.getElementById('pinInput').focus(),120);
+}
+function fecharModal(){ document.getElementById('modalSenha').classList.remove('show'); }
+function confirmarPin(){
+  const v = document.getElementById('pinInput').value.trim();
+  if(v === PIN){ fecharModal(); ativarMaster(); }
+  else{
+    document.getElementById('pinErr').textContent = 'Senha incorreta. Tente novamente.';
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinInput').focus();
+  }
+}
+document.getElementById('modalSenha').addEventListener('click',function(e){
+  if(e.target===this) fecharModal();
+});
+
+/* ─── MASTER ─── */
+function ativarMaster(){
+  masterAtivo = true;
+  document.body.classList.add('master');
+  document.getElementById('masterBar').classList.add('show');
+  document.getElementById('btnEdit').textContent = '🔒 Sair';
+  document.getElementById('btnEdit').classList.add('on');
+  document.getElementById('btnSalvar').style.display = 'inline-block';
+  // Libera ticket, dias e recalcular
+  const tm = document.getElementById('ticketMedio');
+  const du = document.getElementById('diasUteis');
+  const rc = document.getElementById('btnRecalc');
+  tm.removeAttribute('readonly'); tm.style.cursor=''; tm.style.opacity='';
+  du.removeAttribute('readonly'); du.style.cursor=''; du.style.opacity='';
+  rc.disabled = false; rc.style.opacity=''; rc.style.cursor='';
+  document.getElementById('tbarHint').textContent = 'Altere e clique em Recalcular → tudo se atualiza';
+  ajustarSticky();
+}
+function desativarMaster(){
+  masterAtivo = false;
+  document.body.classList.remove('master');
+  document.getElementById('masterBar').classList.remove('show');
+  document.getElementById('btnEdit').textContent = '🔐 Editar';
+  document.getElementById('btnEdit').classList.remove('on');
+  document.getElementById('btnSalvar').style.display = 'none';
+  // Trava ticket, dias e recalcular
+  const tm = document.getElementById('ticketMedio');
+  const du = document.getElementById('diasUteis');
+  const rc = document.getElementById('btnRecalc');
+  tm.setAttribute('readonly',''); tm.style.cursor='not-allowed'; tm.style.opacity='.7';
+  du.setAttribute('readonly',''); du.style.cursor='not-allowed'; du.style.opacity='.7';
+  rc.disabled = true; rc.style.opacity='.45'; rc.style.cursor='not-allowed';
+  document.getElementById('tbarHint').textContent = '🔐 Ative o modo edição para alterar os valores';
+  ajustarSticky();
+}
+
+/* ─── SALVAR ─── */
+function salvarTudo(){
+  // Equipe
+  document.querySelectorAll('#teamG .tc-card').forEach((card,i)=>{
+    const fn = card.querySelector('[data-efn]');
+    const rs = card.querySelector('[data-ers]');
+    const mt = card.querySelector('[data-emt]');
+    if(fn) eqData[i].func = fn.value;
+    if(rs) eqData[i].resp = rs.value;
+    if(mt) eqData[i].meta = mt.value;
+  });
+  // Fontes
+  document.querySelectorAll('#funisC .fonte-blk').forEach((blk,i)=>{
+    const r = blk.querySelector('[data-fres]');
+    const e = blk.querySelector('[data-fest]');
+    if(r && fontesData[i]) fontesData[i].resp = r.value;
+    if(e && fontesData[i]) fontesData[i].est  = e.value;
+  });
+  // Estratégia
+  document.querySelectorAll('#estratGrid .st-card').forEach((card,i)=>{
+    const ta = card.querySelector('[data-estit]');
+    if(ta && estratData[i]) estratData[i].itens = ta.value.split('\n').filter(l=>l.trim());
+  });
+  // Inegociáveis
+  document.querySelectorAll('#inegGrid [data-ineg]').forEach((inp,i)=>{
+    inegData[i] = inp.value;
+  });
+  // Declaração
+  const decl = document.getElementById('declEdit').value;
+  document.getElementById('declView').textContent = decl;
+
+  persistir();
+  // Re-render views que dependem dos dados
+  renderEq();
+  renderEstrat();
+  renderIneg();
+  mostrarSalvo();
+}
+
+/* ─── EXPORTAR JSON ─── */
+function exportarJSON(){
+  const d = {
+    campanha:'Abrindo Sorrisos — Sousa/PB', mes:'Abril/2026',
+    ticket: document.getElementById('ticketMedio').value,
+    diasUteis: document.getElementById('diasUteis').value,
+    theme: document.documentElement.getAttribute('data-theme'),
+    equipe: eqData, fontes: fontesData,
+    ineg: inegData, pilares: pilaresData, estrategia: estratData,
+    declaracao: document.getElementById('declView').textContent,
+    exportadoEm: new Date().toISOString(),
+  };
+  const b = new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'araruna_sousa_abril26.json';
+  a.click();
+  mostrarSalvo();
+}
+
+function persistir(){
+  try{
+    localStorage.setItem(SK, JSON.stringify({
+      ticket: document.getElementById('ticketMedio').value,
+      dias:   document.getElementById('diasUteis').value,
+      theme:  document.documentElement.getAttribute('data-theme'),
+      equipe: eqData, fontes: fontesData,
+      ineg: inegData, pilares: pilaresData, estrategia: estratData,
+      declaracao: document.getElementById('declView').textContent,
+    }));
+  }catch(e){}
+}
+
+function mostrarSalvo(){
+  const el = document.getElementById('savedPill');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+/* ─── NAV ─── */
+function showP(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  el.classList.add('on');
+}
+
+/* ─── CÁLCULOS ─── */
+function ritmo(n,du){
+  const pd = n/du;
+  return pd>=1 ? Math.round(pd)+' por dia' : '1 a cada '+Math.round(du/n)+' dias';
+}
+function ritmoCen(f,du){ return '~'+(f/du).toFixed(1)+'/dia'; }
+function calcC(rec,tm,du){
+  const f=Math.round(rec/tm), c=Math.round(f/0.30), a=Math.round(c/0.40), l=Math.round(a/0.40);
+  return {rec,f,c,a,l};
+}
+
+function recalc(){
+  const tm = parseInt(document.getElementById('ticketMedio').value)||7000;
+  const du = parseFloat(document.getElementById('diasUteis').value)||22.5;
+  const B=calcC(300000,tm,du), S=calcC(345000,tm,du), M=calcC(390000,tm,du);
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const fk=v=>'R$'+Math.round(v/1000)+'k';
+  const fop=v=>'R$'+Math.round(v).toLocaleString('pt-BR');
+  s('b-rec',fk(B.rec));s('b-fech',B.f);s('b-dia',ritmoCen(B.f,du));s('b-comp',B.c);s('b-agend',B.a);s('b-leads',B.l);
+  s('s-rec',fk(S.rec));s('s-fech',S.f);s('s-dia',ritmoCen(S.f,du));s('s-comp',S.c);s('s-agend',S.a);s('s-leads',S.l);
+  s('m-rec',fk(M.rec));s('m-fech',M.f);s('m-dia',ritmoCen(M.f,du));s('m-comp',M.c);s('m-agend',M.a);s('m-leads',M.l);
+  s('b-op-tot',fop(B.rec/0.30));s('b-op-dia',fop((B.rec/0.30)/du));
+  s('s-op-tot',fop(S.rec/0.30));s('s-op-dia',fop((S.rec/0.30)/du));
+  s('m-op-tot',fop(M.rec/0.30));s('m-op-dia',fop((M.rec/0.30)/du));
+  renderFontes(B,S,M,tm,du);
+  renderCapt(B,S,M,du);
+  persistir();
+}
+
+/* ─── RENDER FONTES (Aba Metas) ─── */
+function renderFontes(B,S,M,tm,du){
+  ['base','super','mega'].forEach((c,i)=>{
+    const C=[B,S,M][i], el=document.getElementById('f-'+c);
+    if(!el) return;
+    el.innerHTML='';
+    fontesData.forEach(f=>{
+      const fech=Math.round(C.f*f.pct), comp=Math.round(fech/0.30), agend=Math.round(comp/0.40), leads=Math.round(agend/0.40);
+      const rt=n=>ritmo(n,du);
+      el.innerHTML+=`
+      <div class="fc">
+        <div class="fc-hd">
+          <div class="fc-nm"><span class="fdot" style="background:${f.cor}"></span>${f.nome}</div>
+          <span class="badge ${f.badge}">${Math.round(f.pct*100)}% do total</span>
+        </div>
+        <div class="fc-bd">
+          <div class="rd-grid">
+            <div class="rd ld"><div class="rl">⚡ Leads</div><div class="rv" style="font-size:17px">${leads}</div><div class="rh">${rt(leads)}</div></div>
+            <div class="rd ag"><div class="rl">📅 Agend.</div><div class="rv" style="font-size:17px">${agend}</div><div class="rh">${rt(agend)}</div></div>
+            <div class="rd cp"><div class="rl">🤝 Comp.</div><div class="rv" style="font-size:17px">${comp}</div><div class="rh">${rt(comp)}</div></div>
+            <div class="rd fc"><div class="rl">✅ Fech.</div><div class="rv" style="font-size:17px">${fech}</div><div class="rh">${rt(fech)}</div></div>
+          </div>
+          <div class="funil">
+            <div class="fstep"><div class="fl">Leads</div><div class="fv">${leads}</div></div>
+            <div class="fstep"><div class="fl">Agend.</div><div class="fv">${agend}</div></div>
+            <div class="fstep"><div class="fl">Comp.</div><div class="fv">${comp}</div></div>
+            <div class="fstep"><div class="fl">Fech.</div><div class="fv">${fech}</div></div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text3)">👥 <strong>Responsáveis:</strong> ${f.resp}</div>
+        </div>
+      </div>`;
+    });
+  });
+}
+
+/* ─── RENDER CAPTAÇÃO ─── */
+function renderCapt(B,S,M,du){
+  const tb=document.getElementById('captTb');
+  if(!tb) return;
+  tb.innerHTML='';
+  let tB=0,tS=0,tM=0;
+  fontesData.forEach(f=>{
+    const b=Math.round(B.f*f.pct),sv=Math.round(S.f*f.pct),m=Math.round(M.f*f.pct);
+    tB+=b;tS+=sv;tM+=m;
+    tb.innerHTML+=`<tr>
+      <td><span class="fb fb-${f.key}">${f.nome}</span></td>
+      <td>${Math.round(f.pct*100)}%</td>
+      <td><strong>${b}</strong></td><td><strong>${sv}</strong></td><td><strong>${m}</strong></td>
+      <td style="font-size:11px;color:var(--text2)">${f.resp}</td>
+    </tr>`;
+  });
+  tb.innerHTML+=`<tr class="tot"><td>TOTAL</td><td>100%</td><td>${tB}</td><td>${tS}</td><td>${tM}</td><td></td></tr>`;
+
+  const fc=document.getElementById('funisC');
+  if(!fc) return;
+  fc.innerHTML='';
+  fontesData.forEach((f,fi)=>{
+    const fech=Math.round(B.f*f.pct),comp=Math.round(fech/0.30),agend=Math.round(comp/0.40),leads=Math.round(agend/0.40);
+    const rt=n=>ritmo(n,du);
+    fc.innerHTML+=`
+    <div class="scard fonte-blk" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+        <span style="font-size:14px;font-weight:700"><span class="fdot" style="background:${f.cor}"></span>${f.nome}</span>
+        <span class="badge ${f.badge}">${Math.round(f.pct*100)}% · Meta Base: ${fech} fech/mês</span>
+      </div>
+      <div class="rd-grid">
+        <div class="rd ld"><div class="rl">⚡ Leads</div><div class="rv" style="font-size:18px">${leads}</div><div class="rh">${rt(leads)}</div></div>
+        <div class="rd ag"><div class="rl">📅 Agend.</div><div class="rv" style="font-size:18px">${agend}</div><div class="rh">${rt(agend)}</div></div>
+        <div class="rd cp"><div class="rl">🤝 Comp.</div><div class="rv" style="font-size:18px">${comp}</div><div class="rh">${rt(comp)}</div></div>
+        <div class="rd fc"><div class="rl">✅ Fech.</div><div class="rv" style="font-size:18px">${fech}</div><div class="rh">${rt(fech)}</div></div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:3px">👥 Responsáveis</div>
+        <div class="v-hide" style="font-size:11px;color:var(--text3)">${f.resp}</div>
+        <textarea class="e-field" data-fres rows="2" style="font-size:11px">${f.resp}</textarea>
+      </div>
+      <div style="margin-top:8px">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:3px">📋 Estratégia</div>
+        <div class="v-hide" style="font-size:11px;color:var(--text2)">${f.est}</div>
+        <textarea class="e-field" data-fest rows="3" style="font-size:11px">${f.est}</textarea>
+      </div>
+      <div class="funil" style="margin-top:10px">
+        <div class="fstep"><div class="fl">Leads</div><div class="fv">${leads}</div></div>
+        <div class="fstep"><div class="fl">Agend.</div><div class="fv">${agend}</div></div>
+        <div class="fstep"><div class="fl">Comp.</div><div class="fv">${comp}</div></div>
+        <div class="fstep"><div class="fl">Fech.</div><div class="fv">${fech}</div></div>
+      </div>
+    </div>`;
+  });
+}
+
+/* ─── RENDER EQUIPE ─── */
+function renderEq(){
+  const g = document.getElementById('teamG');
+  g.innerHTML='';
+  eqData.forEach((m,i)=>{
+    const cls = m.tipo==='dest' ? 'tc tc-destaque' : m.tipo==='ger' ? 'tc tc-gerent' : 'tc';
+    g.innerHTML+=`
+    <div class="${cls} tc-card">
+      <div class="tc-top">
+        <div class="tc-av">${m.ini}</div>
+        <div style="flex:1;min-width:0">
+          <div class="tc-nm">${m.nome}</div>
+          <div class="tc-fn">
+            <span class="v-hide">${m.func}</span>
+            <div class="edit-lbl">✏️ Função</div>
+            <input class="e-field" data-efn type="text" value="${m.func}" placeholder="Função...">
+          </div>
+        </div>
+      </div>
+      <div class="tc-rs v-hide">${m.resp}</div>
+      <div class="edit-lbl">✏️ Responsabilidades</div>
+      <textarea class="e-field" data-ers rows="4" placeholder="Responsabilidades...">${m.resp}</textarea>
+      <div class="tc-mt">🎯
+        <span class="v-hide">${m.meta}</span>
+        <input class="e-field" data-emt type="text" value="${m.meta}" placeholder="Meta..." style="margin-top:4px;font-size:11px">
+      </div>
+      ${m.fonte?`<div class="tc-fo">Fonte: ${m.fonte}</div>`:''}
+    </div>`;
+  });
+}
+
+/* ─── RENDER ESTRATÉGIA ─── */
+function renderEstrat(){
+  const g = document.getElementById('estratGrid');
+  g.innerHTML='';
+  estratData.forEach((card,i)=>{
+    const li = card.itens.map(it=>`<li>${it}</li>`).join('');
+    g.innerHTML+=`
+    <div class="st-card">
+      <h3>${card.titulo}</h3>
+      <ul class="st-list v-hide">${li}</ul>
+      <div class="edit-lbl">✏️ Itens (um por linha)</div>
+      <textarea class="e-field" data-estit rows="6" placeholder="Um item por linha...">${card.itens.join('\n')}</textarea>
+    </div>`;
+  });
+}
+
+/* ─── RENDER INEGOCIÁVEIS ─── */
+function renderIneg(){
+  const g = document.getElementById('inegGrid');
+  g.innerHTML='';
+  inegData.forEach((txt,i)=>{
+    g.innerHTML+=`
+    <div class="ii">
+      <div class="in">0${i+1}</div>
+      <div class="it v-hide">${txt}</div>
+      <div class="edit-lbl" style="color:rgba(255,255,255,.55)">✏️ Editar</div>
+      <input class="e-field e-dark" data-ineg type="text" value="${txt}" placeholder="Inegociável ${i+1}">
+    </div>`;
+  });
+  const pg = document.getElementById('pilaresGrid');
+  pg.innerHTML='';
+  pilaresData.forEach(p=>{
+    pg.innerHTML+=`<div class="pi"><div class="pic">${p.ico}</div><div class="pit">${p.txt}</div></div>`;
+  });
+}
+
+/* ─── TEMA ─── */
+function toggleTheme(){
+  const h=document.documentElement,dark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('btnTheme').textContent=dark?'🌙':'☀️';
+  persistir();
+}
+
+/* ─── INIT ─── */
+(function init(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SK)||'{}');
+    if(s.ticket) document.getElementById('ticketMedio').value=s.ticket;
+    if(s.dias)   document.getElementById('diasUteis').value=s.dias;
+    if(s.theme){
+      document.documentElement.setAttribute('data-theme',s.theme);
+      document.getElementById('btnTheme').textContent=s.theme==='dark'?'☀️':'🌙';
+    }
+    if(s.equipe)    eqData      = s.equipe;
+    if(s.fontes)    fontesData  = s.fontes;
+    if(s.ineg)      inegData    = s.ineg;
+    if(s.pilares)   pilaresData = s.pilares;
+    if(s.estrategia)estratData  = s.estrategia;
+    if(s.declaracao){
+      document.getElementById('declView').textContent=s.declaracao;
+      document.getElementById('declEdit').value=s.declaracao;
+    }
+  }catch(e){}
+
+  renderEq();
+  renderEstrat();
+  renderIneg();
+  recalc();
+  ajustarSticky();
+})();
+</script>
+</body>
+</html>
